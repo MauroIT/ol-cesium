@@ -157,7 +157,7 @@ export default class FeatureConverter {
       flat: true, // work with all geometries
       renderState: {
         depthTest: {
-          enabled: true
+          enabled: !feature.get('olcs_bgi_no_depth_test')
         }
       }
     };
@@ -196,7 +196,7 @@ export default class FeatureConverter {
         flat: true,
         renderState: {
           depthTest: {
-            enabled: true,
+            enabled: !feature.get('olcs_bgi_no_depth_test'),
           }
         },
         material: new Cesium.Material({
@@ -423,7 +423,12 @@ export default class FeatureConverter {
     const heightReference = this.getHeightReference(layer, feature, olGeometry);
 
     const appearance = new Cesium.PolylineMaterialAppearance({
-      material: this.olStyleToCesium(feature, olStyle, true)
+      material: this.olStyleToCesium(feature, olStyle, true),
+      renderState: {
+        depthTest: {
+          enabled: !feature.get('olcs_bgi_no_depth_test')
+        }
+      }
     });
     if (heightReference === Cesium.HeightReference.CLAMP_TO_GROUND) {
       const geometry = new Cesium.GroundPolylineGeometry({
